@@ -44,13 +44,17 @@ Amounts are always positive. Whether money comes in or goes out is decided by th
 | `sql/practice/`                               | Daily query practice (`w2_`, `w3_`, `w4_`, …), incl. the first 20 hand-typed transactions                                                      |
 | `data/generate_data.py`                       | Generates `clean.csv` (600 rows) and a deliberately messy `raw.csv`                                                                            |
 | `data/make_big.py`                            | Generates `big.csv` (200,000 rows, not committed) for the index benchmark                                                                      |
+| `api/main.py`                                 | The FastAPI app: `/health`, `/categories/{id}`, `POST /transactions/check`                                                                       |
+| `api/practice/`                               | FastAPI and psycopg practice files (not part of the app)                                                                                        |
+| `docs/`                                       | ERD, roadmap, architecture direction, design philosophy, ADRs                                                                                   |
 | `excel/finance_analysis.xlsx`                 | Cleaning, lookups, SUMIFS analysis and PivotTables                                                                                             |
 | `excel/w5_selftest.xlsx` · `w6_selftest.xlsx` | Timed self-tests                                                                                                                               |
 | `dsa/`                                        | LeetCode solutions by week (e.g. `dsa/week6`: linked lists, `dsa/week7`: recursion), plus `dsa/patterns.md` (every problem grouped by pattern) |
 | `notes/`                                      | Study notes: SQL, Python syntax, Python data modules. Index of every note: `notes/README.md`                                                   |
-| `theory/`                                     | Notes on DBMS, OOP and API keys                                                                                                                |
+| `theory/`                                     | Notes on DBMS, OOP, OS and API keys                                                                                                                |
 | `theory/oop_*.py`                             | OOP practice: Transaction and Account classes                                                                                                  |
 | `log.md`                                      | Daily study log, grouped by week                                                                                                               |
+| `Home.md`                                     | Start page when the repo is opened as an Obsidian vault                                                                                        |
 
 ## How to run
 
@@ -83,12 +87,16 @@ To back up the database (from WSL or any bash shell): `./backup.sh` writes a dat
 
 ## Roadmap
 
+Full roadmap with dates and the current checklist: [docs/roadmap.md](docs/roadmap.md). Goal and design workflow: [docs/architecture-direction.md](docs/architecture-direction.md).
+
 - [x] SQL: schema, constraints, reports, window functions, index benchmark
 - [x] Excel: cleaning, lookups, SUMIFS, PivotTables
 - [x] Excel dashboard: 2 charts + a slicer (auto-refresh from new files: not yet)
-- [ ] REST API over the database (FastAPI) with tests
+- [ ] REST API over the database (FastAPI) with tests — in progress: `/health`, `/categories/{id}`, request validation
+- [ ] Architecture docs: diagram, design decisions (ADRs), design philosophy
 - [ ] Docker and Docker Compose (API + database)
 - [ ] Kubernetes deployment
+- [ ] First framework extension: receipt scanning (AI)
 
 ## Progress log
 

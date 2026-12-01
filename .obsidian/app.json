@@ -1,0 +1,13 @@
+{
+  "userIgnoreFilters": [
+    ".venv/",
+    "backups/",
+    "data/",
+    "__pycache__/",
+    "api/__pycache__/"
+  ],
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "docs/assets"
+}

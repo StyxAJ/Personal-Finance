@@ -1,6 +1,6 @@
 # FastAPI Notes
 
-Topics follow the order of freeCodeCamp's *Python API Development – Comprehensive Course for Beginners*. Examples come from this repo: [api/main.py](../api/main.py), [api/practice.py](../api/practice.py), [api/db_check.py](../api/db_check.py).
+Topics follow the order of freeCodeCamp's *Python API Development – Comprehensive Course for Beginners*. Examples come from this repo: [api/main.py](../api/main.py), [api/practice/fastapi_practice.py](../api/practice/fastapi_practice.py), [api/practice/db_check.py](../api/practice/db_check.py).
 
 ## Index
 
@@ -126,7 +126,7 @@ def hello(name: str):
     return {"greeting": "hi " + name}
 ```
 
-`/hello/Arsh` → `hello(name="Arsh")` → `{"greeting":"hi Arsh"}` ([api/practice.py](../api/practice.py))
+`/hello/Arsh` → `hello(name="Arsh")` → `{"greeting":"hi Arsh"}` ([api/practice/fastapi_practice.py](../api/practice/fastapi_practice.py))
 
 ## Query parameters
 
@@ -207,7 +207,7 @@ To change the success code: `@app.post("/transactions", status_code=201)`. The c
 
 The course uses `psycopg2` with `RealDictCursor`. This repo uses **psycopg 3** (`import psycopg`). The idea is the same, but the syntax is a bit shorter.
 
-Step 1, check that plain Python can connect ([api/db_check.py](../api/db_check.py)):
+Step 1, check that plain Python can connect ([api/practice/db_check.py](../api/practice/db_check.py)):
 
 ```python
 import os
@@ -231,7 +231,7 @@ def get_category(category_id: int):
     return {"id": row[0], "name": row[1]}
 ```
 
-`/categories/5` → 200 · `/categories/999` → 404. `/accounts/{account_id}` in [api/practice.py](../api/practice.py) has the same shape.
+`/categories/5` → 200 · `/categories/999` → 404. `/accounts/{account_id}` in [api/practice/fastapi_practice.py](../api/practice/fastapi_practice.py) has the same shape.
 
 | psycopg | What it does |
 |---|---|

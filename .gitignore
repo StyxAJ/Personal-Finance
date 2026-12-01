@@ -7,3 +7,9 @@ tempCodeRunnerFile.py
 .venv/
 venv/
 __pycache__/
+
+# Obsidian (keep app.json, ignore personal window state)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
