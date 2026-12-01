@@ -227,3 +227,5 @@ Wed 25 Nov · summary: Lost on FastAPI + DB endpoints. A: /categories/{id} code 
 Thu 26 Nov · A: FastAPI by hand (video + practice.py), /categories/{id} 200/404 ✓/✗. 500 cause: data in avalability
 
 Thu 26 Nov · B: LC 56 ✓ (sort by start, merge if start <= last end, end = max). Predictions: ✓/✗
+
+Tue 1 Dec · A: README rewritten — "What this is" + "Why I built this" (my points, Claude tightened the wording). Learned: ADR = a written design decision; architecture = follow the data through flows, then check each flow for quality (durability, validation, duplicates, soft delete). Repo set up as an Obsidian vault (Home.md, docs/roadmap.md). → D: docs/flows.md + curl trace
