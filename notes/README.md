@@ -22,6 +22,7 @@ Every note in the repo, one line each.
 | [theory/api-keys.md](../theory/api-keys.md) | What an API key is, where it goes, and how to keep it out of git |
 | [dsa/patterns.md](../dsa/patterns.md) | Every LeetCode problem, grouped by pattern: "when I see ___ → I do ___" |
 | [notes/fastapi.md](fastapi.md) | FastAPI from the freeCodeCamp beginner course: routes, path/query params, Pydantic bodies, HTTPException, psycopg in a route, env vars, gotchas |
+| [notes/videos/breaking-the-tutorial-trap.md](videos/breaking-the-tutorial-trap.md) | Video notes: ugly heartbeat, closed-tab rule, 30-line scratch labs, deep projects — and how they fit my plan |
 | [notes/big-o.md](big-o.md) | Big-O notation with examples of constant, linear and quadratic code |
 | [sql/project/indexes.md](../sql/project/indexes.md) | The 200k-row index benchmark (query plans and timings) |
 | [log.md](../log.md) | Daily study log, grouped by week |
