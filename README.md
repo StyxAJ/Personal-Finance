@@ -1,8 +1,6 @@
 # Personal Finance Analytics
 
-A personal finance database built from scratch: a PostgreSQL schema that protects its own data, a Python generator for realistic (and deliberately messy) transactions, SQL reports, and an Excel analysis that matches the database to the fils.
-
-It's built as a **foundation**: the same schema and reports work for anyone's own bank data, and later stages add an API, containers and Kubernetes on top of the same project.
+A personal finance tracker built as a framework. It takes transactions from CSV bank exports or manual entry (more sources later), cleans them, and stores them in PostgreSQL, where the database itself rejects bad data. An API answers questions like "What did I spend per category in March?" and "Which categories went over budget this month?". Every source feeds the same transaction format, so new features plug in without rewriting the core: today it handles personal finance, and later it could grow into simple accounting for a small business.
 
 Sample data: one year of transactions (Oct 2025 – Sep 2026), amounts in AED.
 
@@ -12,6 +10,12 @@ Sample data: one year of transactions (Oct 2025 – Sep 2026), amounts in AED.
 - **The database rejects bad data on its own:** `CHECK (amount > 0)`, unique category names, foreign keys, and a `budgets` table with one budget per category per month.
 - **Two tools, one answer:** 618 messy rows cleaned in Excel down to 600, and the totals match PostgreSQL exactly (**600 rows, 385,323.67 AED**).
 - **Real reporting questions:** net savings per month, loss months, top 2 spending categories per month (window functions), categories over budget.
+
+## Why I built this
+
+Most finance trackers I tried were either cumbersome, behind a paywall, or forced one rigid structure. But money changes shape over a life: a student lives on an allowance, an adult on a salary, and later on several sources of income. I want a tool that grows with the person and keeps them in control of all their own data.
+
+AI can help, but it shouldn't be trusted with people's money data unchecked, especially for users who are new to AI tools. So AI features here get guard rails: anything AI adds goes through the same validation as manual entry, and AI can't delete data. The project is open source so that people new to system design can explore how the pieces fit together.
 
 ## Tech
 
