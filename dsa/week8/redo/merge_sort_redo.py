@@ -1,3 +1,4 @@
+"""
 def mergeSort(array):
 
     size = len(array)
@@ -52,7 +53,7 @@ array = [5, 2, 4, 6, 1, 3]
 print("Before sorting:", array)
 arraySort= mergeSort(array)
 print("After sorting:", arraySort)
-
+"""
 
 def merge(left, right):
     result = []
@@ -78,3 +79,23 @@ def mergeSort(array):
     left = mergeSort(array[:middle])
     right = mergeSort(array[middle:])
     return merge(left, right)
+
+array = [5, 2, 4, 6, 1, 3]
+print("Before sorting:", array)
+arraySort= mergeSort(array)
+print("After sorting:", arraySort)
+
+array = []
+print("Before sorting:", array)
+arraySort= mergeSort(array)
+print("After sorting:", arraySort)
+
+array = [1]
+print("Before sorting:", array)
+arraySort= mergeSort(array)
+print("After sorting:", arraySort)
+
+array = [3,1,1,3]
+print("Before sorting:", array)
+arraySort= mergeSort(array)
+print("After sorting:", arraySort)
