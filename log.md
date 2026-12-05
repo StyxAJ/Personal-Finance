@@ -235,3 +235,7 @@ Fri 4 Dec · A (revision): HAVING > 30000 → cats 1, 4, 6 (SUM per group, WHERE
 Fri 4 Dec · B (revision): merge sort ✓ (after 1 fix: \_\_\_) + Lomuto partition/quicksort ✓, help level: tutorial-guided (Java), no AI
 
 Fri 4 Dec · C (min block, 22:xx): curl -v /categories/5 + /999 → request-trace.md ✓/✗, help level \_\_\_
+
+Sat 5 Dec · A: Box 1 quiz 5✓ 5 partly 5✗ · review: L3 G1 A1 A16 P3 ✓ · S1 L2 E1 A3 X1 partly · S11 A9 P5 O2 O3 ✗
+
+Sat 5 Dec · A2: MCP reading (host/client/server, tool vs resource) → notes/reading.md ✓, help level: docs + 2 rewrites
