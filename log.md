@@ -233,3 +233,5 @@ Tue 1 Dec · A: README rewritten — "What this is" + "Why I built this" (my poi
 Fri 4 Dec · A (revision): HAVING > 30000 → cats 1, 4, 6 (SUM per group, WHERE can't); S2 ✓ (LEFT JOIN + IS NULL, 0 rows); S11 ✓ (look → BEGIN → DELETE 11 → verify → ROLLBACK);
 
 Fri 4 Dec · B (revision): merge sort ✓ (after 1 fix: \_\_\_) + Lomuto partition/quicksort ✓, help level: tutorial-guided (Java), no AI
+
+Fri 4 Dec · C (min block, 22:xx): curl -v /categories/5 + /999 → request-trace.md ✓/✗, help level \_\_\_
