@@ -242,4 +242,6 @@ Sat 5 Dec · A2: MCP reading (host/client/server, tool vs resource) → notes/re
 
 Mon 7 Dec · A: review L2 ✓ O2 ✓ S11 ✓ · Docker 29.10.1 + 3GB WSL cap ✓ · image vs container lamp + oil ✓ · ADR-003 drafted (contract placeholders carried to Tue A), help level: scaffolded by Claude
 
-Mon 7 Dec · B: binary trees (preorder/inorder/postorder, paper first) ✓, help level: preorder from lamp, inorder + postorder own
+Mon 7 Dec · B: binary trees (preorder/inorder/postorder) ✓, paper first, help level: preorder from lamp, inorder + postorder own; 2 explain sentences carried
+
+Mon 7 Dec · C (21:49–23:02): volume lamp ✓, Postgres 18 container + named volume pgdata ✓, schema.sql + schema_v2.sql loaded (4 tables) ✓, row survived docker rm -f + re-run ✓, nginx on 8080 ✓, help level: scaffolded by Claude; 5 predictions skipped
