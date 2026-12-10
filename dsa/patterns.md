@@ -103,3 +103,9 @@ quicksort = partition (pivot lands at final index), recurse on both sides
 ## Intervals
 
 LC #56 Merge Intervals | sort + compare with the last merged | "overlapping ranges" → intervals.sort(key=lambda x: x[0]); for start, end in intervals: if not merged or start > merged[-1][1] → append [start, end], else merged[-1][1] = max(merged[-1][1], end) | after sorting, an overlap can only be with the LAST merged interval, so one loop replaces the double loop; max() because [1,10] + [2,3] must stay 10; `not merged` must come first in the `or` (empty list → IndexError) | O(n log n) for the sort | needed hint (sort step + empty-list guard)
+
+## Binary Trees
+
+Binary tree traversal | recursion, node is None → [] | "visit every node" → preorder = node, left, right; inorder = left, node, right; postorder = left, right, node | the base case is the empty tree; the only thing that changes is where [node.value] goes | O(n) | lamp for preorder
+
+LC #226 Invert Binary Tree | recursion on both children | "mirror the tree" → if node is None: return; swap node.left and node.right; invert(node.left); invert(node.right); return node | the swap and the two calls can go in either order, since each node's children are swapped exactly once | O(n) | lamp: count nodes
