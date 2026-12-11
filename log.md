@@ -245,3 +245,5 @@ Mon 7 Dec · A: review L2 ✓ O2 ✓ S11 ✓ · Docker 29.10.1 + 3GB WSL cap ✓
 Mon 7 Dec · B: binary trees (preorder/inorder/postorder) ✓, paper first, help level: preorder from lamp, inorder + postorder own; 2 explain sentences carried
 
 Mon 7 Dec · C (21:49–23:02): volume lamp ✓, Postgres 18 container + named volume pgdata ✓, schema.sql + schema_v2.sql loaded (4 tables) ✓, row survived docker rm -f + re-run ✓, nginx on 8080 ✓, help level: scaffolded by Claude; 5 predictions skipped
+
+Fri 11 Dec · A: Dockerfile lamp ✓, image = snapshot, layer caching seen · B (min block): LC 100 same tree ✓, help level: none for the final line (lamp compared roots only)

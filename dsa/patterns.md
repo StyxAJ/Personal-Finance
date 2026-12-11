@@ -109,3 +109,5 @@ LC #56 Merge Intervals | sort + compare with the last merged | "overlapping rang
 Binary tree traversal | recursion, node is None → [] | "visit every node" → preorder = node, left, right; inorder = left, node, right; postorder = left, right, node | the base case is the empty tree; the only thing that changes is where [node.value] goes | O(n) | lamp for preorder
 
 LC #226 Invert Binary Tree | recursion on both children | "mirror the tree" → if node is None: return; swap node.left and node.right; invert(node.left); invert(node.right); return node | the swap and the two calls can go in either order, since each node's children are swapped exactly once | O(n) | lamp: count nodes
+
+LC #100 Same Tree | recursion on two trees at once | "are these two trees equal?" → both None: True; one None: False; else values equal AND same(left, left) AND same(right, right) | the two None checks must come first, before touching .value | O(n) | lamp: root-only compare
