@@ -1,6 +1,6 @@
 # Architecture direction (decided 30 Nov 2026)
 
-Copy of the plan decision saved in my Claude Project. The [roadmap](roadmap.md) tracks progress against it.
+Copy of the plan decision saved in my Claude Project. My study roadmap (kept in a separate learning repo) tracks progress against it.
 
 ## The goal
 A **system-architecture mindset and my own design philosophy**: hear a feature idea, design how it fits, direct AI to build it, read and review the code, keep it secure. Not a vibe coder. Later: MLOps / AIOps as the market moves; game dev needs system design too.
@@ -43,7 +43,7 @@ My philosophy lives in [philosophy.md](philosophy.md).
 - Monday A: an ADR for the week's main piece.
 - B: LeetCode, hand-written, paper first.
 - One D a week: a chapter of *Fundamentals of Software Architecture* (Richards & Ford) + one line in philosophy.md.
-- Saturday: no-AI self-test with an explain/review part, plus 25 min reading → `notes/reading.md` (3 lines: problem, idea, how it applies). Order: MCP intro → Fielding ch 5 (REST) → The Twelve-Factor App → "Hidden Technical Debt in ML Systems".
+- Saturday: no-AI self-test with an explain/review part, plus 25 min reading → my reading notes (3 lines: problem, idea, how it applies). Order: MCP intro → Fielding ch 5 (REST) → The Twelve-Factor App → "Hidden Technical Debt in ML Systems".
 
 ## Books (one at a time)
 Now: *Fundamentals of Software Architecture*. Later: *How Linux Works* (Docker weeks), *Designing Data-Intensive Applications* (after the arc).
