@@ -45,20 +45,11 @@ Amounts are always positive. Whether money comes in or goes out is decided by th
 | `sql/project/monthly_totals.sql`              | Income, expense and net savings per month                                                                                                      |
 | `sql/project/joins.sql` · `subqueries.sql`    | Spend per account and category; transactions above their category's average                                                                    |
 | `sql/project/indexes.md`                      | The 200k-row index benchmark (plans and timings)                                                                                               |
-| `sql/practice/`                               | Daily query practice (`w2_`, `w3_`, `w4_`, …), incl. the first 20 hand-typed transactions                                                      |
 | `data/generate_data.py`                       | Generates `clean.csv` (600 rows) and a deliberately messy `raw.csv`                                                                            |
 | `data/make_big.py`                            | Generates `big.csv` (200,000 rows, not committed) for the index benchmark                                                                      |
 | `api/main.py`                                 | The FastAPI app: `/health`, `/categories/{id}`, `POST /transactions/check`                                                                       |
-| `api/practice/`                               | FastAPI and psycopg practice files (not part of the app)                                                                                        |
-| `docs/`                                       | ERD, roadmap, architecture direction, design philosophy, ADRs                                                                                   |
+| `docs/`                                       | ERD, architecture direction, design philosophy, ADRs                                                                                            |
 | `excel/finance_analysis.xlsx`                 | Cleaning, lookups, SUMIFS analysis and PivotTables                                                                                             |
-| `excel/w5_selftest.xlsx` · `w6_selftest.xlsx` | Timed self-tests                                                                                                                               |
-| `dsa/`                                        | LeetCode solutions by week (e.g. `dsa/week6`: linked lists, `dsa/week7`: recursion), plus `dsa/patterns.md` (every problem grouped by pattern) |
-| `notes/`                                      | Study notes: SQL, Python syntax, Python data modules. Index of every note: `notes/README.md`                                                   |
-| `theory/`                                     | Notes on DBMS, OOP, OS and API keys                                                                                                                |
-| `theory/oop_*.py`                             | OOP practice: Transaction and Account classes                                                                                                  |
-| `log.md`                                      | Daily study log, grouped by week                                                                                                               |
-| `Home.md`                                     | Start page when the repo is opened as an Obsidian vault                                                                                        |
 
 ## How to run
 
@@ -91,7 +82,7 @@ To back up the database (from WSL or any bash shell): `./backup.sh` writes a dat
 
 ## Roadmap
 
-Full roadmap with dates and the current checklist: [docs/roadmap.md](docs/roadmap.md). Goal and design workflow: [docs/architecture-direction.md](docs/architecture-direction.md).
+Goal and design workflow: [docs/architecture-direction.md](docs/architecture-direction.md).
 
 - [x] SQL: schema, constraints, reports, window functions, index benchmark
 - [x] Excel: cleaning, lookups, SUMIFS, PivotTables
@@ -102,64 +93,3 @@ Full roadmap with dates and the current checklist: [docs/roadmap.md](docs/roadma
 - [ ] Kubernetes deployment
 - [ ] First framework extension: receipt scanning (AI)
 
-## Progress log
-
-### Week 1: SQL basics
-
-- SQLBolt lessons 1–18 (SELECT, JOINs, aggregates, INSERT/UPDATE/DELETE, CREATE TABLE).
-- Designed the schema and seeded it by hand.
-- DSA: Big-O basics, Python list costs, LC 1480, LC 1929.
-- Theory: what a DBMS is; primary, candidate and foreign keys.
-
-### Week 2: SQL on my own data
-
-- Python data generator: 600 realistic transactions plus a messy `raw.csv` for cleaning practice.
-- Loaded with `\copy` and verified the totals match the file exactly.
-- WHERE (AND/OR, IN, BETWEEN, LIKE), ORDER BY, LIMIT, DISTINCT, CASE, aggregates, GROUP BY/HAVING, date functions.
-- Monthly net-savings report: 10 of 12 months saved money; November 2025 had the highest spending.
-- DSA: two pointers (LC 344, 125, 26, 977, 167).
-- Theory: normalisation (anomalies, 1NF–3NF); this schema is in 3NF.
-
-### Week 3: JOINs, subqueries, CTEs
-
-- INNER and LEFT JOINs with aliases; COUNT(t.id), filtering in ON, COALESCE for zeros.
-- Subqueries: scalar, IN, EXISTS / NOT EXISTS, correlated (transactions above their own category's average).
-- CTEs for multi-step questions, e.g. income vs expense per month.
-- `joins.sql` includes a proof query: per-account totals add up to 183,769.18 AED.
-- Tested every change inside BEGIN … ROLLBACK.
-- DSA: hash sets and hash maps (LC 217, 1, 383, 242).
-- Theory: ACID and transactions.
-
-### Week 4: Constraints, indexes, window functions
-
-- `schema_v2.sql`: named constraints (positive amounts, unique category names) and a `budgets` table. Six bad inserts tested, each rejected by the expected rule.
-- Safe change routine: SELECT the WHERE first → BEGIN → change with RETURNING \* → check → COMMIT or ROLLBACK.
-- Index benchmark on 200,000 generated rows: 30.4 ms → 1.2 ms (~25x) with a composite index; equality column first, range column second.
-- Window functions: top 2 spending categories per month with ROW_NUMBER, RANK and DENSE_RANK, filtered in an outer query.
-- DSA: sliding window (LC 121, 643) and prefix sums (LC 724).
-- Theory: indexes and B-trees.
-
-### Week 5: Excel cleaning and lookups
-
-- Imported the messy `raw.csv` with Power Query (type detection off, so the mess stays visible).
-- Cleaning: 103 category spellings → 10 (TRIM, PROPER), 18 duplicate rows removed, 44 "AED 45.50"-style text amounts and 22 DD/MM dates converted, 17 blank categories → "Uncategorised". Found that DATEVALUE would have silently put 13 of the 22 dates in the wrong month on a US-format PC.
-- XLOOKUP (Excel's JOIN) for category type and account name, with a "Not found" fallback.
-- SUMIFS and COUNTIFS: totals match SQL (600 rows, 385,323.67 AED).
-- DSA: stacks (own Stack class, LC 20, LC 155).
-- Theory: OOP classes, objects and properties (`Transaction` rejects an amount of 0).
-
-### Week 6: PivotTables, dashboard, linked lists
-
-- PivotTables: spend by category (matches SUMIFS exactly), months × type grouped by Years + Months, % of Grand Total, amount bands, a slicer by account.
-- Dashboard sheet: monthly expense line chart and spend-by-category bar chart, both driven by one slicer.
-- Timed self-test: rebuilt the cleaning from raw.csv with Power Query (types set with an explicit UK locale, so every DD/MM date is correct).
-- DSA: built a linked list (Node, append, prepend); LC 206 Reverse Linked List, LC 21 Merge Two Sorted Lists, LC 141 Linked List Cycle.
-- Theory: OOP encapsulation (a property that rejects a zero amount), inheritance and polymorphism (Account → SavingsAccount / CurrentAccount).
-
-### Week 7: Linux and Git
-
-- Linux in WSL: navigation, files, find, pipes and text tools (rows per category in clean.csv with cut | sort | uniq -c, the same answer as SQL's GROUP BY), permissions, processes, environment variables.
-- OverTheWire Bandit: levels 0–5.
-- Git: branching and merging (Learn Git Branching), and a merge conflict created and resolved on purpose.
-- First bash script: backup.sh dumps the database with pg_dump to a dated file. Dumps are gitignored; .gitattributes keeps .sh files with Linux line endings.
-- DSA: recursion, LC 509 (why recursive Fibonacci is O(2ⁿ)), binary search (LC 704, 35, 74).
